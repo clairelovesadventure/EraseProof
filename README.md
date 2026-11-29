@@ -1,4 +1,4 @@
-# Project Name
+# EraseProof
 
 **Open-source security testing infrastructure for data deletion, backup, and restoration.**
 
@@ -35,8 +35,8 @@ This project is experimental and is not intended for production use. Test result
 - [ok] Initialize project infrastructure
 - [ok] Define core interfaces
 - [ok] Implement SQLite Reference Adapter
-- [ ] Implement basic security tests
-- [ ] Generate structured test evidence
+- [ok] Implement basic security tests
+- [ok] Generate structured test evidence
 - [ ] Implement experimental Restore Guard
 - [ ] Develop Web Dashboard
 
@@ -129,3 +129,64 @@ EraseProof distinguishes between data accessibility and record absence, allowing
 ### Current Limitations
 
 The reference application is intended for isolated research and testing environments. It does not provide production-grade key management, secure physical erasure, concurrent lifecycle guarantees, or a complete Restore Guard implementation.
+
+## Running Security Tests
+
+Install EraseProof in a Python virtual environment:
+
+```bash
+python -m pip install -e ".[dev]"
+```
+
+Run the security test suite:
+
+```bash
+eraseproof
+```
+
+Specify a custom evidence output directory:
+
+```bash
+eraseproof --output evidence-output
+```
+
+## Security Test Suite
+
+| ID | Security Property |
+|---|---|
+| S01 | Data Accessibility |
+| S02 | Deletion Effectiveness |
+| S03 | User Isolation |
+| S04 | Backup Non-interference |
+| S05 | Post-restore Confidentiality |
+| S06 | Record Resurrection |
+| S07 | Isolated Restore Safety |
+
+Each scenario runs in a separate synthetic test environment. Security verdicts are determined through independent state observations.
+
+## Initial Experimental Finding
+
+The SQLite reference application can restore encrypted records belonging to deleted subjects without restoring their corresponding encryption keys.
+
+This satisfies the tested confidentiality expectation but violates a strict record-absence policy.
+
+EraseProof distinguishes these security properties and reports them separately.
+
+## Machine-readable Evidence
+
+Each execution generates a structured JSON report containing:
+
+- Unique execution identifier and timestamp
+- Adapter information
+- Scenario-level verdicts
+- Individual security checks
+- Expected and observed states
+- Explicit limitations
+
+The current evidence format is experimental and does not constitute proof of permanent data erasure.
+
+## CLI Exit Codes
+
+- `0`: All scenarios passed.
+- `1`: At least one security property failed.
+- `2`: Verification was incomplete or no scenarios were executed.

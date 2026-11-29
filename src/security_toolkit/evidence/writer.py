@@ -3,11 +3,11 @@
 import json
 from pathlib import Path
 
-from security_toolkit.evidence.models import Evidence
+from security_toolkit.evidence.models import Evidence, SuiteEvidence
 
 
 def write_evidence(
-    evidence: Evidence,
+    evidence: Evidence | SuiteEvidence,
     output_dir: str | Path = "evidence-output",
 ) -> Path:
     """Serialize evidence into a new JSON file."""
