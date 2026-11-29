@@ -63,3 +63,19 @@ Requires Python 3.11 or later.
 
    `python -m ruff check .`
 
+
+## Core Architecture
+
+The toolkit separates application operations from independent
+security verification.
+
+- Testing Adapter: common application lifecycle operations.
+- Guard Adapter: optional isolated restoration capabilities.
+- State Observer: independent application state inspection.
+- Test Oracle: evaluation of security expectations.
+- Evidence: structured JSON verification results.
+
+The core interfaces are currently tested using simulated
+observations. SQLite integration is the next development milestone.
+
+
