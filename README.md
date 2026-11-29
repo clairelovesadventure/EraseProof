@@ -33,8 +33,8 @@ This project is experimental and is not intended for production use. Test result
 ## Roadmap
 
 - [ok] Initialize project infrastructure
-- [ ] Define core interfaces
-- [ ] Implement SQLite Reference Adapter
+- [ok] Define core interfaces
+- [ok] Implement SQLite Reference Adapter
 - [ ] Implement basic security tests
 - [ ] Generate structured test evidence
 - [ ] Implement experimental Restore Guard
@@ -79,3 +79,28 @@ The core interfaces are currently tested using simulated
 observations. SQLite integration is the next development milestone.
 
 
+
+## SQLite Reference Application
+
+EraseProof includes an experimental SQLite reference application for evaluating data lifecycle security properties.
+
+### Implemented Capabilities
+
+- Per-subject AES-256-GCM encryption keys.
+- Separate application database and key storage.
+- Authenticated encryption with subject and key metadata.
+- Data and key deletion.
+- Consistent snapshots using the SQLite Backup API.
+- Isolated restoration candidates.
+- Independent read-only database inspection.
+- Integration tests for deletion and backup restoration.
+
+### Initial Security Experiment
+
+Restoring an old application backup after deleting a subject can reintroduce encrypted records without restoring the corresponding encryption key.
+
+EraseProof distinguishes between data accessibility and record absence, allowing these security properties to be evaluated separately.
+
+### Current Limitations
+
+The reference application is intended for isolated research and testing environments. It does not provide production-grade key management, secure physical erasure, concurrent lifecycle guarantees, or a complete Restore Guard implementation.
