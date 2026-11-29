@@ -13,12 +13,31 @@ from security_toolkit.reference.database import (
     open_readonly,
 )
 from security_toolkit.restore.guard import GuardAdapter
+from security_toolkit.restore.ledger import DeletionLedger
 
 
 class SQLiteAdapter(GuardAdapter):
     """Reference adapter for isolated test environments only."""
 
     def __init__(self, root: Path):
+
+        ledger_path = root / "deletions.db"
+
+        existing_environment = (root / "application.db").exists() or (
+            root / "keys.db"
+        ).exists()
+
+        self.ledger = DeletionLedger(ledger_path)
+
+        if not ledger_path.exists():
+            if existing_environment:
+                raise RuntimeError("Deletion ledger missing from existing environment")
+
+            self.ledger.initialize()
+
+        # Verify that the ledger is readable.
+        self.ledger.deleted_subjects()
+
         self.application = ReferenceApplication(root)
 
         self.backup_dir = root / "backups"
@@ -39,12 +58,18 @@ class SQLiteAdapter(GuardAdapter):
         return self.application.key_store.path
 
     def create_data(self, subject_id: str, payload: bytes) -> None:
+        if self.ledger.is_deleted(subject_id):
+            raise ValueError("Deleted subject identifiers cannot be reused")
+
         self.application.create_data(subject_id, payload)
 
     def read_data(self, subject_id: str) -> bytes | None:
         return self.application.read_data(subject_id)
 
     def delete_data(self, subject_id: str) -> None:
+        # Persist the deletion policy before changing application state.
+        self.ledger.record_deletion(subject_id)
+
         self.application.delete_data(subject_id)
 
     def create_backup(self) -> str:
@@ -76,7 +101,8 @@ class SQLiteAdapter(GuardAdapter):
         return candidate_id
 
     def activate_candidate(self, candidate_id: str) -> None:
-        """Low-level activation; security controller not yet implemented."""
+        """Low-level activation for sequential test environments."""
+
         source = self.candidates[candidate_id]
 
         with (
@@ -85,9 +111,29 @@ class SQLiteAdapter(GuardAdapter):
         ):
             source_connection.backup(target_connection)
 
-        self.discard_candidate(candidate_id)
-
     def discard_candidate(self, candidate_id: str) -> None:
         path = self.candidates[candidate_id]
         path.unlink()
         del self.candidates[candidate_id]
+
+    def validate_candidate(self, candidate_id: str) -> bool:
+        path = self.candidates[candidate_id]
+
+        with closing(open_readonly(path)) as connection:
+            integrity = connection.execute("PRAGMA integrity_check").fetchall()
+
+            if integrity != [("ok",)]:
+                return False
+
+            columns = connection.execute("PRAGMA table_info(records)").fetchall()
+
+            actual_columns = {column[1] for column in columns}
+
+            required_columns = {
+                "subject_id",
+                "key_id",
+                "nonce",
+                "ciphertext",
+            }
+
+            return required_columns.issubset(actual_columns)
