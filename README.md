@@ -42,4 +42,4 @@ This project is experimental and is not intended for production use. Test result
 
 ## License
 
-To be determined.
+MIT
