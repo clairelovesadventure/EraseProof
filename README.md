@@ -190,3 +190,45 @@ The current evidence format is experimental and does not constitute proof of per
 - `0`: All scenarios passed.
 - `1`: At least one security property failed.
 - `2`: Verification was incomplete or no scenarios were executed.
+
+
+## Restore Guard
+
+EraseProof includes an experimental Restore Guard that validates restoration candidates before they are activated.
+
+### Restoration Workflow
+
+1. Load persistent deletion policy records.
+2. Restore an application backup into an isolated candidate.
+3. Validate the candidate database structure.
+4. Independently inspect candidate data using the Test Oracle.
+5. Evaluate the configured deletion policy.
+6. Activate only candidates that satisfy the required checks.
+7. Reject unsafe or unverifiable candidates.
+
+### Supported Policies
+
+- **Strict Record Absence:** Deleted subject records must not exist in the restoration candidate.
+- **Confidentiality Only:** Deleted subject data must not be accessible using the current key store.
+
+### Comparison Experiment
+
+Run the guarded versus unguarded restoration experiment:
+
+```bash
+eraseproof --guard-demo
+```
+
+The experiment compares the effects of restoring an old backup after deleting a synthetic subject.
+
+Without Restore Guard, encrypted records may reappear. With the strict deletion policy enabled, Restore Guard rejects the unsafe restoration candidate.
+
+The experiment generates structured JSON evidence for both execution paths.
+
+### Security Boundaries
+
+Restore Guard is an experimental research prototype for controlled, sequential test environments.
+
+It does not currently guarantee concurrent safety, rollback-resistant deletion metadata, atomic activation, protection against malicious modification, or permanent physical data erasure.
+
+Low-level unguarded restoration remains available for security testing. Production-grade enforcement and fault recovery are future research objectives.
