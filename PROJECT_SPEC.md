@@ -156,3 +156,36 @@ This file is the shared source of truth across Research & Innovation, Prototype 
 - Novelty hypothesis: a reusable deletion-specific state model with independent oracle, generated recovery/failure sequences and shared runtime recovery constraints. Neither individual components nor their combination are yet verified as novel.
 - Proposed evaluation: compare fixed and generated tests against the same seeded faults and execution budget; measure detection, reproducibility, minimized traces and portability across adapters. Record negative results and limitations.
 - No prevalence estimate or claim that open-source applications are disproportionately affected without evidence. Research findings and citations to be added after verification.
+
+### 13.1 Research & Innovation Positioning (confirmed 2026-11-29)
+
+**Project:** EraseProof — Verifiable Deletion Safety Across Backup and Restore
+
+**Core problem:** Data resurrection after backup restoration.
+
+**Research objective:** Develop reusable mechanisms to protect and independently verify deletion safety across the backup and restore lifecycle.
+
+**Confirmed strategic positioning (C+):** A unified research objective with two complementary core capabilities, driven by a shared Deletion Safety Model.
+
+**Core contributions:**
+
+- **Deletion Safety Model:** Shared security semantics defining deletion safety properties for both runtime protection and independent testing.
+- **Restore Guard:** Prevent revoked user data from becoming accessible through supported recovery and controlled access paths.
+- **Security Testing Framework:** Independently verify deletion safety through lifecycle testing, with stateful testing, generated operation sequences and fault injection planned for the funding period.
+- **Evidence Model:** Produce scoped, machine-readable and reproducible evidence of observed security properties.
+
+**Funding track:** Innovation
+
+**Primary funding priority:** Data Security
+
+**Implementation approach:** Reusable open-source software infrastructure.
+
+**Target users:** Developers of small open-source applications.
+
+**Indirect beneficiaries:** Privacy-sensitive end users.
+
+**Innovation status:** Research hypothesis pending validation through comparative analysis of existing open-source solutions and academic research.
+
+**Security boundary:** EraseProof does not claim to prove the irreversible destruction of every data copy or guarantee GDPR compliance. All security claims remain subject to the defined threat model, trusted state assumptions and supported application interfaces.
+
+This positioning does not supersede the technical decisions confirmed in SESSION 01 and SESSION 02.
