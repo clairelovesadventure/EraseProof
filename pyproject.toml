@@ -14,6 +14,9 @@ dependencies = [
     "cryptography>=44",
 ]
 
+[project.scripts]
+eraseproof = "security_toolkit.cli:main"
+
 [project.optional-dependencies]
 dev = [
     "pytest>=8,<10",
