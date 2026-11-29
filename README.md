@@ -101,6 +101,31 @@ Restoring an old application backup after deleting a subject can reintroduce enc
 
 EraseProof distinguishes between data accessibility and record absence, allowing these security properties to be evaluated separately.
 
+## Research & Innovation Positioning
+
+**Project:** EraseProof — Verifiable Deletion Safety Across Backup and Restore
+
+**Core problem:** Data resurrection after backup restoration.
+
+**Research objective:** Develop reusable mechanisms to protect and independently verify deletion safety across the data lifecycle.
+
+**Core contributions:**
+- Restore Guard: Prevent deleted data from becoming accessible after backup restoration.
+- Security Testing Framework: Independently test deletion safety through automated lifecycle testing, stateful testing and fault injection.
+- Evidence Model: Produce machine-readable, reproducible evidence of observed security properties.
+
+**Funding track:** Innovation
+
+**Primary funding priority:** Data Security
+
+**Implementation approach:** Reusable open-source software infrastructure.
+
+**Target users:** Small open-source application developers.
+
+**Innovation status:** Research hypothesis pending validation through comparative analysis of existing open-source solutions.
+
+**Security boundary:** EraseProof does not claim to prove the irreversible destruction of every data copy or guarantee GDPR compliance.
+
 ### Current Limitations
 
 The reference application is intended for isolated research and testing environments. It does not provide production-grade key management, secure physical erasure, concurrent lifecycle guarantees, or a complete Restore Guard implementation.
