@@ -32,7 +32,7 @@ This project is experimental and is not intended for production use. Test result
 
 ## Roadmap
 
-- [ ] Initialize project infrastructure
+- [ok] Initialize project infrastructure
 - [ ] Define core interfaces
 - [ ] Implement SQLite Reference Adapter
 - [ ] Implement basic security tests
@@ -43,3 +43,23 @@ This project is experimental and is not intended for production use. Test result
 ## License
 
 MIT
+
+
+## Development Setup
+
+Requires Python 3.11 or later.
+
+1. Clone the repository.
+2. Create and activate a Python virtual environment.
+3. Install the project and development dependencies:
+
+   `python -m pip install -e ".[dev]"`
+
+4. Run the test suite:
+
+   `python -m pytest -v`
+
+5. Check code quality:
+
+   `python -m ruff check .`
+
