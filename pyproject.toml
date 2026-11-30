@@ -23,6 +23,11 @@ dev = [
     "ruff>=0.9",
 ]
 
+dashboard = [
+    "streamlit>=1.40,<2",
+]
+
+
 [tool.setuptools.packages.find]
 where = ["src"]
 
