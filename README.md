@@ -1,234 +1,570 @@
 # EraseProof
 
+### Deleted means deleted.
+
 **Open-source security testing infrastructure for data deletion, backup, and restoration.**
 
-## Overview
+![Python](https://img.shields.io/badge/Python-3.11%2B-blue)
+![License](https://img.shields.io/badge/License-MIT-green)
+![Tests](https://img.shields.io/badge/MVP%20tests-50%20passing-brightgreen)
+![Status](https://img.shields.io/badge/Status-Research%20MVP-orange)
 
-This project aims to help small open-source application developers identify and prevent data lifecycle security failures, particularly when deleted data becomes accessible again through unsafe backup restoration.
+EraseProof helps small open-source application developers identify
+and prevent data lifecycle security failures, particularly when
+previously deleted records reappear through backup restoration.
 
-## Core Components
+It combines independent security testing, policy-based restore
+validation, and machine-readable experimental evidence.
 
-- **Security Testing Toolkit** — Reproducible data lifecycle security tests.
-- **Application Adapters** — Reusable interfaces for application integration.
-- **Test Oracle** — Independent verification of security-related application state.
-- **Restore Guard** — Validation of restored data before it becomes accessible.
-- **Evidence Generator** — Machine-readable security test results.
-- **Web Dashboard** — Visualization of test results and security risks.
+> **Research prototype:** EraseProof is not intended for production
+> use and does not prove permanent data erasure or legal compliance.
 
-## Technology Stack
+---
+## Prototype Preview
 
-- Python
-- SQLite
-- pytest
-- JSON
+![EraseProof Web Dashboard](docs/images/overview.png)
 
-## Project Status
+*Interactive research prototype for independent data lifecycle
+security testing and policy-based restore validation.*
 
-Early-stage research and prototype development.
+[Quick Start](#quick-start) ·
+[Experimental Comparison](#experimental-comparison) ·
+[Research Roadmap](docs/research/ROADMAP.md)
 
-## Security Notice
+## The Problem
 
-This project is experimental and is not intended for production use. Test results do not constitute proof of permanent data erasure.
+Deleting data from an application does not necessarily mean that
+the data will remain deleted throughout its lifecycle.
 
-## Roadmap
+An older backup may still contain records associated with a
+deleted user. Restoring that backup can reintroduce those records,
+even when the corresponding encryption keys have been removed.
 
-- [ok] Initialize project infrastructure
-- [ok] Define core interfaces
-- [ok] Implement SQLite Reference Adapter
-- [ok] Implement basic security tests
-- [ok] Generate structured test evidence
-- [ ] Implement experimental Restore Guard
-- [ ] Develop Web Dashboard
+This creates two distinct security questions:
 
-## License
+- **Confidentiality:** Can previously deleted data still be accessed?
+- **Record absence:** Do previously deleted records reappear?
 
-MIT
+EraseProof evaluates these properties separately instead of
+treating deletion as a single successful operation.
 
+## Core Features
 
-## Development Setup
+| Component | Purpose |
+|---|---|
+| Security Testing Toolkit | Execute reproducible data lifecycle security scenarios. |
+| Application Adapters | Provide reusable interfaces for application integration. |
+| Independent State Observer | Inspect application state without relying on application-reported success. |
+| Test Oracle | Evaluate observed states against explicit security expectations. |
+| Restore Guard | Validate isolated restoration candidates before activation. |
+| Evidence Generator | Produce structured, machine-readable experimental reports. |
+| Web Dashboard | Execute experiments and inspect security findings interactively. |
 
-Requires Python 3.11 or later.
+## Architecture
 
-1. Clone the repository.
-2. Create and activate a Python virtual environment.
-3. Install the project and development dependencies:
+```mermaid
+flowchart TD
+    UI[CLI / Web Dashboard]
 
-   `python -m pip install -e ".[dev]"`
+    UI --> Runner[Security Test Runner]
+    UI --> Guard[Restore Guard]
 
-4. Run the test suite:
+    Runner --> Testing[Testing Adapter]
+    Guard --> Restoration[Guard Adapter]
+    Guard --> Ledger[Deletion Ledger]
 
-   `python -m pytest -v`
+    Testing --> App[SQLite Reference Application]
+    Restoration --> Candidate[Isolated Restore Candidate]
 
-5. Check code quality:
+    Runner --> Oracle[Test Oracle]
+    Guard --> Oracle
 
-   `python -m ruff check .`
+    Oracle --> Observer[Independent State Observer]
 
+    Observer --> App
+    Observer --> Candidate
+    Observer --> Keys[Separate Key Store]
 
-## Core Architecture
+    Runner --> Evidence[JSON Evidence]
+    Guard --> Evidence
 
-The toolkit separates application operations from independent
-security verification.
-
-- Testing Adapter: common application lifecycle operations.
-- Guard Adapter: optional isolated restoration capabilities.
-- State Observer: independent application state inspection.
-- Test Oracle: evaluation of security expectations.
-- Evidence: structured JSON verification results.
-
-The core interfaces are currently tested using simulated
-observations. SQLite integration is the next development milestone.
-
-
-
-## SQLite Reference Application
-
-EraseProof includes an experimental SQLite reference application for evaluating data lifecycle security properties.
-
-### Implemented Capabilities
-
-- Per-subject AES-256-GCM encryption keys.
-- Separate application database and key storage.
-- Authenticated encryption with subject and key metadata.
-- Data and key deletion.
-- Consistent snapshots using the SQLite Backup API.
-- Isolated restoration candidates.
-- Independent read-only database inspection.
-- Integration tests for deletion and backup restoration.
-
-### Initial Security Experiment
-
-Restoring an old application backup after deleting a subject can reintroduce encrypted records without restoring the corresponding encryption key.
-
-EraseProof distinguishes between data accessibility and record absence, allowing these security properties to be evaluated separately.
-
-## Research & Innovation Positioning
-
-**Project:** EraseProof — Verifiable Deletion Safety Across Backup and Restore
-
-**Core problem:** Data resurrection after backup restoration.
-
-**Research objective:** Develop reusable mechanisms to protect and independently verify deletion safety across the data lifecycle.
-
-**Core contributions:**
-- Restore Guard: Prevent deleted data from becoming accessible after backup restoration.
-- Security Testing Framework: Independently test deletion safety through automated lifecycle testing, stateful testing and fault injection.
-- Evidence Model: Produce machine-readable, reproducible evidence of observed security properties.
-
-**Funding track:** Innovation
-
-**Primary funding priority:** Data Security
-
-**Implementation approach:** Reusable open-source software infrastructure.
-
-**Target users:** Small open-source application developers.
-
-**Innovation status:** Research hypothesis pending validation through comparative analysis of existing open-source solutions.
-
-**Security boundary:** EraseProof does not claim to prove the irreversible destruction of every data copy or guarantee GDPR compliance.
-
-### Current Limitations
-
-The reference application is intended for isolated research and testing environments. It does not provide production-grade key management, secure physical erasure, concurrent lifecycle guarantees, or a complete Restore Guard implementation.
-
-## Running Security Tests
-
-Install EraseProof in a Python virtual environment:
-
-```bash
-python -m pip install -e ".[dev]"
+    Evidence --> UI
 ```
 
-Run the security test suite:
+The architecture separates application operations from security
+verification.
+
+Application adapters perform lifecycle operations, while the
+independent observer inspects the resulting state. The Test Oracle
+compares these observations against explicit security expectations.
+
+The SQLite reference application provides the first concrete
+implementation of these interfaces.
+
+## Quick Start
+
+### Requirements
+
+- Python 3.11 or later
+- Git
+
+### Installation
+
+Clone the repository and create a virtual environment:
 
 ```bash
-eraseproof
+git clone https://github.com/clairelovesadventure/EraseProof.git
+cd EraseProof
+
+python -m venv .venv
+source .venv/bin/activate
+
+python -m pip install -e ".[dev,dashboard]"
 ```
 
-Specify a custom evidence output directory:
+On Windows PowerShell, activate the environment using:
+
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+### Launch the Web Dashboard
+
+From the repository root:
+
+```bash
+cd dashboard
+python -m streamlit run app.py
+```
+
+Open the local URL displayed in the terminal.
+
+The dashboard runs experiments in synthetic test environments.
+No real user data is required.
+
+### Run Security Tests from the CLI
+
+From the repository root:
 
 ```bash
 eraseproof --output evidence-output
 ```
 
-## Security Test Suite
+The current reference experiment intentionally demonstrates a
+record-resurrection failure.
 
-| ID | Security Property |
+An exit code of `1` is therefore expected for this experiment.
+
+### Run the Restore Guard Comparison
+
+```bash
+eraseproof --guard-demo --output evidence-output
+```
+
+This command compares guarded and unguarded backup restoration
+and generates a structured JSON report.
+
+## Security Testing Framework
+
+Each scenario runs in a separate synthetic test environment.
+Security verdicts are determined through independent state
+observations.
+
+### Implemented Security Scenarios
+
+| ID | Security Property | Reference Result |
+|---|---|---|
+| S01 | Data Accessibility | PASS |
+| S02 | Deletion Effectiveness | PASS |
+| S03 | User Isolation | PASS |
+| S04 | Backup Non-interference | PASS |
+| S05 | Post-restore Confidentiality | PASS |
+| S06 | Record Resurrection | FAIL |
+| S07 | Isolated Restore Safety | PASS |
+
+The current SQLite reference experiment produces:
+
+- 7 security scenarios
+- 6 passed
+- 1 failed
+- 0 inconclusive
+
+The failure of S06 is an intentional experimental finding,
+not an application execution error.
+
+Restoring an older application backup reintroduces an encrypted
+record belonging to a deleted subject. Its corresponding encryption
+key remains unavailable.
+
+The tested confidentiality expectation is satisfied, but the
+strict record-absence expectation is violated.
+
+### Observed Data States
+
+| State | Meaning |
 |---|---|
-| S01 | Data Accessibility |
-| S02 | Deletion Effectiveness |
-| S03 | User Isolation |
-| S04 | Backup Non-interference |
-| S05 | Post-restore Confidentiality |
-| S06 | Record Resurrection |
-| S07 | Isolated Restore Safety |
+| `ACCESSIBLE` | The inspected data can be successfully decrypted. |
+| `INACCESSIBLE` | The record exists, but its data cannot be accessed using the observed key store. |
+| `ABSENT` | The subject record is absent from the inspected database. |
+| `UNKNOWN` | The observer cannot reliably determine the state. |
 
-Each scenario runs in a separate synthetic test environment. Security verdicts are determined through independent state observations.
+These observations apply only to the inspected environment.
+They do not establish the absence of all possible data copies.
 
-## Initial Experimental Finding
+### Security Verdicts
 
-The SQLite reference application can restore encrypted records belonging to deleted subjects without restoring their corresponding encryption keys.
-
-This satisfies the tested confidentiality expectation but violates a strict record-absence policy.
-
-EraseProof distinguishes these security properties and reports them separately.
-
-## Machine-readable Evidence
-
-Each execution generates a structured JSON report containing:
-
-- Unique execution identifier and timestamp
-- Adapter information
-- Scenario-level verdicts
-- Individual security checks
-- Expected and observed states
-- Explicit limitations
-
-The current evidence format is experimental and does not constitute proof of permanent data erasure.
-
-## CLI Exit Codes
-
-- `0`: All scenarios passed.
-- `1`: At least one security property failed.
-- `2`: Verification was incomplete or no scenarios were executed.
-
+- `PASS`: The observed state satisfies the tested expectation.
+- `FAIL`: The observed state violates the tested expectation.
+- `INCONCLUSIVE`: The available observations are insufficient
+  for a reliable verdict.
 
 ## Restore Guard
 
-EraseProof includes an experimental Restore Guard that validates restoration candidates before they are activated.
+Restore Guard is an experimental policy-based controller that
+validates restored data before it becomes active.
 
 ### Restoration Workflow
 
-1. Load persistent deletion policy records.
-2. Restore an application backup into an isolated candidate.
-3. Validate the candidate database structure.
-4. Independently inspect candidate data using the Test Oracle.
-5. Evaluate the configured deletion policy.
-6. Activate only candidates that satisfy the required checks.
-7. Reject unsafe or unverifiable candidates.
+```mermaid
+flowchart TD
+    A[Backup Restore Request] --> B[Load Deletion Ledger]
+    B --> C[Create Isolated Candidate]
+    C --> D[Validate Candidate Integrity]
+    D --> E[Independent State Inspection]
+    E --> F{Deletion Policy Satisfied?}
 
-### Supported Policies
+    F -->|Yes| G[Recheck Deletion Ledger]
+    G --> H{Ledger Unchanged?}
+    H -->|Yes| I[Activate Candidate]
 
-- **Strict Record Absence:** Deleted subject records must not exist in the restoration candidate.
-- **Confidentiality Only:** Deleted subject data must not be accessible using the current key store.
+    F -->|No or Unknown| J[Reject Candidate]
+    H -->|No| J
 
-### Comparison Experiment
-
-Run the guarded versus unguarded restoration experiment:
-
-```bash
-eraseproof --guard-demo
+    I --> K[Cleanup and Report]
+    J --> K
 ```
 
-The experiment compares the effects of restoring an old backup after deleting a synthetic subject.
+The controller follows a fail-closed validation approach:
+unsafe or unverifiable candidates are not approved for activation.
 
-Without Restore Guard, encrypted records may reappear. With the strict deletion policy enabled, Restore Guard rejects the unsafe restoration candidate.
+The current implementation does not guarantee atomic activation
+or protection against concurrent changes.
 
-The experiment generates structured JSON evidence for both execution paths.
+### Supported Deletion Policies
 
-### Security Boundaries
+**Strict Record Absence**
 
-Restore Guard is an experimental research prototype for controlled, sequential test environments.
+Previously deleted subject records must not exist in the
+restoration candidate.
 
-It does not currently guarantee concurrent safety, rollback-resistant deletion metadata, atomic activation, protection against malicious modification, or permanent physical data erasure.
+**Confidentiality Only**
 
-Low-level unguarded restoration remains available for security testing. Production-grade enforcement and fault recovery are future research objectives.
+Previously deleted subject data must not be accessible using
+the observed key store.
+
+The dashboard comparison uses the strict record-absence policy.
+
+### Experimental Comparison
+
+The experiment creates two synthetic subjects, takes a backup,
+and deletes one subject before attempting restoration.
+
+| Observation | Unguarded Restore | Guarded Restore |
+|---|---|---|
+| Deleted record before restoration | ABSENT | ABSENT |
+| Deleted record after restoration attempt | INACCESSIBLE | ABSENT |
+| Strict absence verdict | FAIL | PASS |
+| Other subject remains accessible | PASS | PASS |
+| Unsafe restoration candidate | Not blocked | BLOCKED |
+
+Without Restore Guard, the old encrypted record reappears.
+
+With Restore Guard, the unsafe candidate is rejected before
+activation, preserving the existing active database state in
+the demonstrated experiment.
+
+## Web Dashboard
+
+The dashboard provides an interactive interface for exploring
+the implemented security experiments.
+
+| Page | Function |
+|---|---|
+| Overview | Project introduction and security lifecycle overview. |
+| Security Testing | Execute seven scenarios and inspect independent observations. |
+| Restore Guard | Compare guarded and unguarded restoration. |
+| Evidence Explorer | Inspect, filter, and export experimental reports. |
+
+The dashboard uses the actual security testing and restoration
+components rather than predefined demonstration results.
+
+Reports are retained within the current application session
+and can be exported as JSON.
+
+Persistent report storage and historical comparison are not
+implemented in the current MVP.
+
+### Security Testing
+
+![Security Testing](docs/images/security-testing.png)
+
+Seven reproducible lifecycle scenarios distinguish confidentiality
+from strict record absence. The reference experiment detects an
+intentional record-resurrection failure in scenario S06.
+
+### Restore Guard Comparison
+
+![Restore Guard Comparison](docs/images/restore-guard.png)
+
+The guarded restoration workflow rejects an unsafe candidate
+that would otherwise reintroduce a previously deleted record.
+
+### Evidence Explorer
+
+![Evidence Explorer](docs/images/evidence-explorer-1.png)
+![Evidence Explorer](docs/images/evidence-explorer-2.png)
+Inspect independent observations, security verdicts, restoration
+decisions, and exportable JSON evidence.
+
+## Machine-readable Evidence
+
+EraseProof generates structured JSON evidence for security
+testing and restore comparison experiments.
+
+Reports include relevant information such as:
+
+- Schema version and unique execution identifier
+- Scenario-level and individual check verdicts
+- Expected and observed data states
+- Observation sources
+- Restore decisions and policy validation results
+- Explicit experimental limitations
+
+The current evidence format is experimental. Reports are not
+cryptographically authenticated and should not be interpreted
+as formal proofs of irreversible data destruction.
+
+### CLI Exit Codes
+
+For the security testing command:
+
+| Code | Meaning |
+|---|---|
+| `0` | All security scenarios passed. |
+| `1` | At least one security property failed. |
+| `2` | Verification was incomplete or no scenarios were executed. |
+
+The Restore Guard comparison uses its own success criteria
+to evaluate whether the expected guarded and unguarded
+behaviors were demonstrated.
+
+## Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| Python | Core toolkit and application interfaces |
+| SQLite | Reference application and experimental persistence |
+| AES-256-GCM | Authenticated encryption in the reference application |
+| SQLite Backup API | Consistent application database snapshots |
+| Streamlit | Interactive web dashboard |
+| JSON | Structured experimental evidence |
+| pytest | Automated testing |
+| Ruff | Code quality and formatting |
+
+## Development and Testing
+
+Install the development and dashboard dependencies:
+
+```bash
+python -m pip install -e ".[dev,dashboard]"
+```
+
+Run the complete test suite:
+
+```bash
+python -m pytest -q
+```
+
+Run the dashboard integration tests separately:
+
+```bash
+python -m pytest tests/test_dashboard.py -v
+```
+
+Check code quality:
+
+```bash
+python -m ruff check .
+```
+
+### MVP Validation
+
+The current MVP has passed 50 automated tests:
+
+| Test Category | Count |
+|---|---:|
+| Backend tests | 42 |
+| Dashboard integration tests | 8 |
+| Total | 50 |
+
+Dashboard integration tests use Streamlit AppTest to execute
+real application workflows.
+
+The intentional security failure reported by scenario S06 is
+distinct from a failing automated software test.
+
+The test suite verifies that EraseProof correctly detects
+and reports the expected security violation.
+
+## Project Structure
+
+```text
+EraseProof/
+├── dashboard/
+│   ├── .streamlit/
+│   ├── assets/
+│   ├── app.py
+│   └── styles.css
+├── docs/
+│   └── research/
+├── examples/
+├── src/
+│   └── security_toolkit/
+│       ├── adapters/
+│       ├── core/
+│       ├── evidence/
+│       ├── reference/
+│       ├── restore/
+│       ├── scenarios/
+│       └── cli.py
+├── tests/
+├── PROJECT_SPEC.md
+├── pyproject.toml
+├── LICENSE
+└── README.md
+```
+
+## Security Boundaries
+
+EraseProof is an early-stage research prototype for controlled,
+sequential experiments.
+
+The current MVP does not provide:
+
+- Production-grade key management.
+- Guaranteed physical or irreversible data erasure.
+- Complete detection of external copies, logs, or caches.
+- Concurrent deletion and restoration guarantees.
+- Rollback-resistant deletion metadata.
+- Guaranteed atomic restoration activation.
+- Comprehensive crash recovery.
+- Non-bypassable production enforcement.
+- Cryptographically authenticated evidence.
+- Verified GDPR compliance.
+
+The independent observer is separate from application-reported
+operation results, but it still shares knowledge of the
+reference application's data format and encryption scheme.
+
+The reference deletion ledger records deletion intent and is
+not proof that every deletion operation completed successfully.
+
+Low-level unguarded restoration remains available for
+controlled security experiments.
+
+These boundaries are part of the project's research agenda,
+not guarantees provided by the current implementation.
+
+## Research and Innovation
+
+EraseProof investigates how deletion safety can be independently
+tested and enforced across application backup and restore
+workflows.
+
+The research focuses on the combination of:
+
+1. Independent lifecycle security verification.
+2. Policy-based validation of isolated restoration candidates.
+3. Reusable application integration interfaces.
+4. Machine-readable evidence of observed security properties.
+
+The current SQLite MVP demonstrates the feasibility of this
+approach in a controlled environment.
+
+Its broader applicability, security guarantees, and novelty
+relative to existing approaches require further evaluation.
+
+## Research Roadmap
+
+The next research phase aims to extend the MVP into more
+reusable and robust security infrastructure.
+
+Planned research directions include:
+
+- Stateful lifecycle security testing.
+- Automated generation of operation sequences.
+- Fault injection and counterexample reduction.
+- Concurrent deletion and restoration safety.
+- Crash recovery and atomic activation strategies.
+- Protection against deletion metadata rollback.
+- Cross-application adapter validation.
+- Evidence integrity and reproducibility.
+- CI/CD integration and developer usability evaluation.
+
+See the [Research Roadmap](docs/research/ROADMAP.md) for
+the detailed development plan.
+
+## Project Status
+
+### Implemented in the MVP
+
+- [x] Project infrastructure and core interfaces
+- [x] SQLite reference application
+- [x] Per-subject encryption and separate key storage
+- [x] Independent state observation and Test Oracle
+- [x] Seven lifecycle security scenarios
+- [x] Structured JSON evidence
+- [x] Experimental Restore Guard
+- [x] Guarded versus unguarded restoration comparison
+- [x] Interactive web dashboard
+- [x] Backend and dashboard integration tests
+
+### Future Research
+
+- [ ] Generalized stateful testing
+- [ ] Fault injection and counterexample reduction
+- [ ] Concurrent lifecycle safety
+- [ ] Robust restoration activation and recovery
+- [ ] Rollback-resistant deletion metadata
+- [ ] Cross-application integration
+- [ ] Evidence authentication and integrity
+- [ ] CI/CD integration
+
+## Documentation
+
+- [Project Specification](PROJECT_SPEC.md)
+- [Research Roadmap](docs/research/ROADMAP.md)
+- [Competitor Analysis](docs/research/COMPETITOR_ANALYSIS.md)
+
+## Target Users
+
+EraseProof is designed primarily for small open-source
+application developers who need practical tools for testing
+deletion and restoration behavior.
+
+Privacy-sensitive users are the intended downstream
+beneficiaries of improved application data lifecycle security.
+
+## Contributing
+
+EraseProof welcomes feedback, security research discussions,
+bug reports, and contributions.
+
+Please use GitHub Issues to discuss proposed changes,
+experimental findings, or potential security limitations.
+
+## License
+
+EraseProof is released under the MIT License.
+
+See [LICENSE](LICENSE) for details.

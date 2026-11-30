@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 320 240"
+     shape-rendering="crispEdges">
+
+    <defs>
+        <pattern id="grid"
+                 width="16"
+                 height="16"
+                 patternUnits="userSpaceOnUse">
+            <rect width="2" height="2" fill="#343B20"/>
+        </pattern>
+    </defs>
+
+    <rect width="320" height="240" fill="url(#grid)"/>
+
+    <!-- Decorative circuit lines -->
+    <g fill="none" stroke="#526125" stroke-width="2">
+        <path d="M16 48H64V80H96"/>
+        <path d="M304 64H256V96H224"/>
+        <path d="M16 176H64V144H96"/>
+        <path d="M304 192H256V160H224"/>
+    </g>
+
+    <!-- Pixel particles -->
+    <g fill="#D5FA38">
+        <rect x="16" y="44" width="8" height="8"/>
+        <rect x="296" y="60" width="8" height="8"/>
+        <rect x="16" y="172" width="8" height="8"/>
+        <rect x="296" y="188" width="8" height="8"/>
+        <rect x="48" y="16" width="8" height="8"/>
+        <rect x="272" y="216" width="8" height="8"/>
+    </g>
+
+    <!-- Main pixel shield -->
+    <g transform="translate(88 24) scale(1.5)">
+        <path
+            d="M8 0H88V8H96V64H88V80H72V88H64V96H56V104H40V96H32V88H24V80H8V64H0V8H8Z"
+            fill="#D5FA38"
+        />
+
+        <path
+            d="M16 16H80V64H72V72H64V80H56V88H40V80H32V72H24V64H16Z"
+            fill="#252B14"
+        />
+
+        <path
+            d="M24 40H32V48H40V56H48V48H56V40H64V32H72V48H64V56H56V64H48V72H40V64H32V56H24Z"
+            fill="#D5FA38"
+        />
+
+        <rect x="8" y="8" width="8" height="32"
+              fill="#EDFFAA"/>
+
+        <rect x="80" y="48" width="8" height="16"
+              fill="#93AC27"/>
+    </g>
+
+    <!-- Technical footer -->
+    <g font-family="monospace"
+       font-size="10"
+       fill="#A1A1AA">
+        <text x="16" y="232">EP / SECURITY SYSTEM</text>
+        <text x="250" y="232">V.01</text>
+    </g>
+
+</svg>

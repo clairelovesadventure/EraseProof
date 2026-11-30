@@ -1,0 +1,943 @@
+/* ========================================
+   ERASEPROOF — GLOBAL DESIGN SYSTEM
+   ======================================== */
+
+   :root {
+    --ep-bg: #09090B;
+    --ep-surface: #141416;
+    --ep-surface-hover: #1C1C20;
+    --ep-accent: #D5FA38;
+    --ep-text: #F4F4F5;
+    --ep-muted: #A1A1AA;
+    --ep-border: #27272A;
+    --ep-danger: #FF6262;
+    --ep-warning: #FBBF24;
+}
+
+/* Global application */
+
+.stApp {
+    background-color: var(--ep-bg);
+}
+
+[data-testid="stMainBlockContainer"] {
+    max-width: 1440px;
+    padding-top: 2.5rem;
+    padding-bottom: 2rem;
+    padding-left: 3rem;
+    padding-right: 3rem;
+}
+
+/* Typography */
+
+h1, h2, h3 {
+    letter-spacing: -0.035em;
+    font-weight: 650;
+}
+
+h1 {
+    font-size: 2.4rem !important;
+}
+
+h2 {
+    font-size: 1.65rem !important;
+}
+
+h3 {
+    font-size: 1.2rem !important;
+}
+
+/* Sidebar */
+
+[data-testid="stSidebar"] {
+    background-color: #111113;
+    border-right: 1px solid var(--ep-border);
+}
+
+[data-testid="stSidebarContent"] {
+    padding-top: 1rem;
+}
+
+[data-testid="stSidebar"] hr {
+    border-color: var(--ep-border);
+    margin-top: 1.25rem;
+    margin-bottom: 1.25rem;
+}
+
+/* Navigation */
+
+[data-testid="stSidebar"] [role="radiogroup"] {
+    gap: 5px;
+}
+
+[data-testid="stSidebar"] [role="radiogroup"] label {
+    padding: 10px 12px;
+    border-radius: 6px;
+    transition: background-color 0.15s ease;
+}
+
+[data-testid="stSidebar"] [role="radiogroup"] label:hover {
+    background-color: var(--ep-surface-hover);
+}
+
+[data-testid="stSidebar"] [role="radiogroup"]
+label:has(input:checked) {
+    background-color: #252B14;
+    border: 1px solid #39451A;
+}
+
+/* Metric cards */
+
+[data-testid="stMetric"] {
+    background-color: var(--ep-surface);
+    border: 1px solid var(--ep-border);
+    border-radius: 10px;
+    padding: 22px;
+    min-height: 120px;
+    transition: border-color 0.2s ease;
+}
+
+[data-testid="stMetric"]:hover {
+    border-color: #59672B;
+}
+
+[data-testid="stMetricLabel"] {
+    color: var(--ep-muted);
+}
+
+[data-testid="stMetricValue"] {
+    color: var(--ep-accent);
+    font-family: "SF Mono", Menlo, monospace;
+    font-size: 2.3rem;
+    font-weight: 600;
+    letter-spacing: -0.05em;
+}
+
+/* Buttons */
+
+.stButton > button,
+.stDownloadButton > button {
+    background-color: var(--ep-surface);
+    color: var(--ep-text);
+    border: 1px solid var(--ep-border);
+    border-radius: 6px;
+    font-weight: 600;
+    min-height: 42px;
+    transition: all 0.15s ease;
+}
+
+.stButton > button:hover,
+.stDownloadButton > button:hover {
+    border-color: var(--ep-accent);
+    color: var(--ep-accent);
+}
+
+.stButton > button[kind="primary"] {
+    background-color: var(--ep-accent);
+    color: var(--ep-bg);
+    border: 1px solid var(--ep-accent);
+}
+
+.stButton > button[kind="primary"]:hover {
+    background-color: #E3FF70;
+    color: var(--ep-bg);
+}
+
+/* Expandable panels */
+
+[data-testid="stExpander"] {
+    background-color: var(--ep-surface);
+    border-radius: 8px;
+    border: 1px solid var(--ep-border);
+}
+
+/* Dividers */
+
+hr {
+    border-color: var(--ep-border) !important;
+}
+
+/* Remove deployment branding */
+
+[data-testid="stDeployButton"] {
+    display: none;
+}
+
+footer {
+    display: none;
+}
+
+/* Custom reusable components */
+
+.ep-eyebrow {
+    color: var(--ep-accent);
+    font-family: "SF Mono", Menlo, monospace;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.ep-panel {
+    background: var(--ep-surface);
+    border: 1px solid var(--ep-border);
+    border-radius: 10px;
+    padding: 24px;
+}
+
+.ep-muted {
+    color: var(--ep-muted);
+    font-size: 14px;
+}
+
+.ep-pass {
+    color: var(--ep-accent);
+}
+
+.ep-fail {
+    color: var(--ep-danger);
+}
+
+.ep-inconclusive {
+    color: var(--ep-warning);
+}
+
+/* Responsive layout */
+
+@media (max-width: 768px) {
+    [data-testid="stMainBlockContainer"] {
+        padding-left: 1rem;
+        padding-right: 1rem;
+        padding-top: 3rem;
+    }
+
+    h1 {
+        font-size: 1.9rem !important;
+    }
+
+    [data-testid="stMetric"] {
+        padding: 16px;
+    }
+}
+
+/* ========================================
+   ERASEPROOF — SIDEBAR & BRANDING
+   ======================================== */
+
+   .ep-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 0 16px;
+}
+
+.ep-brand-icon {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+}
+
+.ep-brand-icon svg {
+    width: 100%;
+    height: 100%;
+}
+
+.ep-brand-name {
+    font-size: 25px;
+    font-weight: 750;
+    letter-spacing: -0.065em;
+    line-height: 1.1;
+    color: var(--ep-text);
+}
+
+.ep-brand-name span {
+    color: var(--ep-accent);
+}
+
+.ep-brand-subtitle {
+    font-family: "SF Mono", Menlo, monospace;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    color: var(--ep-muted);
+    margin-top: 6px;
+}
+
+.ep-nav-label {
+    font-family: "SF Mono", Menlo, monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    color: var(--ep-muted);
+    margin: 8px 0;
+}
+
+/* Navigation buttons */
+
+[data-testid="stSidebar"] .stButton > button {
+    width: 100%;
+    justify-content: flex-start;
+    min-height: 46px;
+    padding: 10px 14px;
+    border-radius: 6px;
+    background: transparent;
+    border: 1px solid transparent;
+    color: var(--ep-muted);
+}
+
+[data-testid="stSidebar"] .stButton > button:hover {
+    background: var(--ep-surface-hover);
+    color: var(--ep-text);
+    border-color: var(--ep-border);
+}
+
+[data-testid="stSidebar"]
+.stButton > button[kind="primary"] {
+    background: #252B14;
+    border: 1px solid #39451A;
+    color: var(--ep-accent);
+}
+
+[data-testid="stSidebar"]
+.stButton > button[kind="primary"]:hover {
+    background: #30391A;
+    color: var(--ep-accent);
+}
+
+[data-testid="stSidebar"] .stButton button p {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* Environment information */
+
+.ep-environment {
+    padding: 16px;
+    background: #18181B;
+    border: 1px solid var(--ep-border);
+    border-radius: 8px;
+}
+
+.ep-environment-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: "SF Mono", Menlo, monospace;
+    font-size: 10px;
+    color: var(--ep-accent);
+    letter-spacing: 0.05em;
+}
+
+.ep-status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--ep-accent);
+    box-shadow: 0 0 8px rgba(213, 250, 56, 0.3);
+}
+
+.ep-environment-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ep-text);
+    margin-top: 12px;
+}
+
+.ep-environment-detail {
+    font-size: 12px;
+    color: var(--ep-muted);
+    margin-top: 4px;
+}
+
+.ep-version {
+    font-family: "SF Mono", Menlo, monospace;
+    font-size: 10px;
+    color: var(--ep-muted);
+    letter-spacing: 0.06em;
+    padding-top: 12px;
+}
+
+/* ========================================
+   ERASEPROOF — UI COMPATIBILITY FIXES
+   ======================================== */
+
+/* SVG logo rendering */
+
+.ep-brand-icon img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* Left-aligned sidebar navigation */
+
+[data-testid="stSidebar"] .stButton > button {
+    display: flex;
+    justify-content: flex-start !important;
+    align-items: center;
+    text-align: left;
+    gap: 10px;
+}
+
+[data-testid="stSidebar"]
+.stButton > button > div {
+    justify-content: flex-start !important;
+    text-align: left;
+}
+
+[data-testid="stSidebar"]
+.stButton button p {
+    text-align: left;
+}
+
+/* Reduce sidebar top spacing */
+
+[data-testid="stSidebarContent"] {
+    padding-top: 0;
+}
+
+[data-testid="stSidebarUserContent"] {
+    padding-top: 1.5rem;
+}
+
+/* Hide deployment controls */
+
+[data-testid="stDeployButton"],
+.stDeployButton {
+    display: none !important;
+}
+
+/* Refine brand spacing */
+
+.ep-brand {
+    gap: 10px;
+    padding: 4px 0 12px;
+}
+
+.ep-brand-icon {
+    width: 40px;
+    height: 40px;
+}
+
+/* ========================================
+   ERASEPROOF — OVERVIEW
+   ======================================== */
+
+   .ep-hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+    padding: 32px;
+    min-height: 250px;
+    background:
+        radial-gradient(
+            ellipse at right,
+            #202713 0%,
+            #141416 60%
+        );
+    border: 1px solid #343B20;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.ep-hero-content {
+    flex: 1;
+    max-width: 650px;
+}
+
+.ep-hero-title {
+    font-size: clamp(32px, 4vw, 56px);
+    font-weight: 750;
+    line-height: 1.05;
+    letter-spacing: -0.055em;
+    color: var(--ep-text);
+    margin: 18px 0;
+}
+
+.ep-hero-title span {
+    color: var(--ep-accent);
+}
+
+.ep-hero-description {
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--ep-muted);
+    max-width: 500px;
+}
+
+.ep-hero-art {
+    flex: 0 0 35%;
+    max-width: 320px;
+}
+
+.ep-hero-art img {
+    display: block;
+    width: 100%;
+    height: auto;
+    image-rendering: pixelated;
+}
+
+/* Section headings */
+
+.ep-section-label {
+    color: var(--ep-muted);
+    font-family: "SF Mono", Menlo, monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-top: 20px;
+    margin-bottom: 8px;
+}
+
+/* Lifecycle flow */
+
+.ep-flow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: var(--ep-surface);
+    border: 1px solid var(--ep-border);
+    border-radius: 10px;
+    padding: 28px 20px;
+}
+
+.ep-flow-step {
+    flex: 1;
+    text-align: center;
+}
+
+.ep-flow-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 12px;
+    background: #252B14;
+    border: 1px solid #39451A;
+    border-radius: 6px;
+    color: var(--ep-accent);
+    font-family: monospace;
+    font-size: 22px;
+}
+
+.ep-flow-name {
+    font-family: "SF Mono", Menlo, monospace;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ep-text);
+}
+
+.ep-flow-arrow {
+    color: #647333;
+    font-size: 20px;
+}
+
+/* Toolkit module cards */
+
+.ep-module {
+    min-height: 160px;
+    padding: 22px;
+    background: var(--ep-surface);
+    border: 1px solid var(--ep-border);
+    border-radius: 10px;
+    transition: border-color 0.2s ease;
+}
+
+.ep-module:hover {
+    border-color: #59672B;
+}
+
+.ep-module-number {
+    font-family: "SF Mono", Menlo, monospace;
+    color: var(--ep-accent);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+}
+
+.ep-module-title {
+    font-size: 18px;
+    font-weight: 650;
+    color: var(--ep-text);
+    margin: 14px 0 10px;
+}
+
+.ep-module-description {
+    color: var(--ep-muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* Research limitations */
+
+.ep-research-note {
+    background: #151810;
+    border-left: 3px solid var(--ep-accent);
+    padding: 16px 20px;
+    border-radius: 4px;
+    color: var(--ep-muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* Responsive overview */
+
+@media (max-width: 768px) {
+    .ep-hero {
+        padding: 22px;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .ep-hero-art {
+        width: 100%;
+        max-width: 200px;
+        align-self: center;
+    }
+
+    .ep-flow {
+        flex-wrap: wrap;
+    }
+
+    .ep-flow-step {
+        min-width: 65px;
+    }
+
+    .ep-module {
+        min-height: auto;
+    }
+}
+
+/* ========================================
+   ERASEPROOF — RESTORE GUARD
+   ======================================== */
+
+   .ep-comparison {
+    background: var(--ep-surface);
+    border: 1px solid var(--ep-border);
+    border-radius: 12px;
+    padding: 26px;
+    min-height: 340px;
+}
+
+.ep-comparison-pass {
+    border-color: #39451A;
+}
+
+.ep-comparison-fail {
+    border-color: #573033;
+}
+
+.ep-comparison-label {
+    font-family: "SF Mono", Menlo, monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    font-weight: 600;
+}
+
+.ep-comparison-title {
+    font-size: 22px;
+    font-weight: 650;
+    color: var(--ep-text);
+    margin: 14px 0;
+}
+
+.ep-comparison-verdict {
+    font-family: "SF Mono", Menlo, monospace;
+    font-size: 42px;
+    font-weight: 700;
+    letter-spacing: -0.05em;
+    margin: 18px 0;
+}
+
+.ep-state-box {
+    background: #09090B;
+    border: 1px solid var(--ep-border);
+    border-radius: 6px;
+    padding: 16px;
+    margin: 12px 0;
+}
+
+.ep-state-label {
+    font-size: 12px;
+    color: var(--ep-muted);
+    margin-bottom: 6px;
+}
+
+.ep-state-value {
+    font-family: "SF Mono", Menlo, monospace;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.ep-state-arrow {
+    text-align: center;
+    color: var(--ep-muted);
+    font-size: 22px;
+}
+
+.ep-guard-decision {
+    background: var(--ep-surface);
+    border: 1px solid var(--ep-border);
+    border-radius: 10px;
+    padding: 24px;
+    margin-top: 12px;
+}
+
+.ep-decision-value {
+    font-family: "SF Mono", Menlo, monospace;
+    font-size: 36px;
+    font-weight: 700;
+    margin: 12px 0;
+}
+
+.ep-comparison-description {
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--ep-muted);
+}
+
+.ep-verdict-pass {
+    color: #D5FA38;
+}
+
+.ep-verdict-fail {
+    color: #FF6262;
+}
+
+.ep-verdict-inconclusive {
+    color: #FBBF24;
+}
+
+/* Verification table */
+
+.ep-verification-row {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    border-bottom: 1px solid var(--ep-border);
+}
+
+.ep-verification-header {
+    color: var(--ep-muted);
+    font-family: monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+}
+
+.ep-verification-value {
+    font-family: monospace;
+    font-weight: 600;
+    text-align: center;
+}
+
+.ep-verification-table {
+    background: var(--ep-surface);
+    border: 1px solid var(--ep-border);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.ep-verification-row:last-child {
+    border-bottom: none;
+}
+
+/* ========================================
+   ERASEPROOF — EVIDENCE EXPLORER
+   ======================================== */
+
+   .ep-evidence-card {
+    background: var(--ep-surface);
+    border: 1px solid var(--ep-border);
+    border-radius: 10px;
+    padding: 22px;
+    margin-bottom: 12px;
+}
+
+.ep-evidence-title {
+    font-size: 19px;
+    font-weight: 650;
+    color: var(--ep-text);
+    margin: 10px 0;
+}
+
+.ep-evidence-meta {
+    color: var(--ep-muted);
+    font-family: "SF Mono", Menlo, monospace;
+    font-size: 11px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.ep-evidence-type {
+    color: var(--ep-accent);
+    font-family: monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+}
+
+.ep-evidence-empty {
+    padding: 32px;
+    text-align: center;
+    background: var(--ep-surface);
+    border: 1px dashed var(--ep-border);
+    border-radius: 10px;
+    color: var(--ep-muted);
+}
+
+.ep-report-note {
+    padding: 16px;
+    background: #151810;
+    border-left: 3px solid var(--ep-accent);
+    border-radius: 4px;
+    color: var(--ep-muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* ========================================
+   ERASEPROOF — FINAL VISUAL POLISH
+   ======================================== */
+
+/* Hero spacing */
+
+.ep-hero {
+    margin-bottom: 20px;
+    overflow: hidden;
+}
+
+/* Section hierarchy */
+
+.ep-section-label {
+    margin-top: 32px;
+    margin-bottom: 12px;
+    letter-spacing: 0.12em;
+}
+
+/* Metric typography */
+
+[data-testid="stMetricValue"] {
+    font-family: "SF Mono", Menlo, monospace;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.05em;
+}
+
+/* Semantic metric colors */
+
+[data-testid="stMetric"]:has(
+    [data-testid="stMetricLabel"]
+    p
+) {
+    transition: border-color 150ms ease;
+}
+
+[data-testid="stMetric"]:hover {
+    border-color: #526125;
+}
+
+/* Custom security metric cards */
+
+.ep-metric-card {
+    background: #141416;
+    border: 1px solid #27272A;
+    border-radius: 10px;
+    padding: 22px;
+    min-height: 120px;
+}
+
+.ep-metric-label {
+    color: #A1A1AA;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.ep-metric-value {
+    font-family: "SF Mono", Menlo, monospace;
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.05em;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Semantic colors */
+
+.ep-neutral {
+    color: #F4F4F5;
+}
+
+.ep-pass {
+    color: #D5FA38;
+}
+
+.ep-fail {
+    color: #FF6262;
+}
+
+.ep-inconclusive {
+    color: #FBBF24;
+}
+
+/* Interactive elements */
+
+.stButton button,
+.stDownloadButton button {
+    transition:
+        background-color 150ms ease,
+        border-color 150ms ease;
+}
+
+[data-testid="stExpander"] {
+    border-radius: 8px;
+}
+
+/* Evidence inspector */
+
+[data-testid="stJson"] {
+    border: 1px solid #27272A;
+    border-radius: 8px;
+    padding: 12px;
+}
+
+/* Responsive layout */
+
+@media (max-width: 768px) {
+    .ep-hero-title {
+        font-size: 34px;
+    }
+
+    .ep-hero-art {
+        max-width: 180px;
+    }
+
+    .ep-metric-value {
+        font-size: 28px;
+    }
+
+    .ep-comparison {
+        padding: 18px;
+    }
+
+    .ep-verification-row {
+        font-size: 12px;
+        gap: 8px;
+    }
+}
+
+/* ========================================
+   SIDEBAR — NAVIGATION TYPOGRAPHY
+   ======================================== */
+
+   [data-testid="stSidebar"] .stButton button p {
+    font-size: 17px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.01em;
+}
+
+[data-testid="stSidebar"] .stButton button {
+    min-height: 48px;
+}
